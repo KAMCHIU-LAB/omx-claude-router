@@ -1,0 +1,133 @@
+# oh-my-codex top-level settings (must be before any [table])
+notify = ["node", "__NPM_PREFIX__/lib/node_modules/oh-my-codex/dist/scripts/notify-hook.js"]
+model_reasoning_effort = "high"
+developer_instructions = "You have oh-my-codex installed. AGENTS.md is the orchestration brain and main control surface. Follow AGENTS.md for skill/keyword routing, $name workflow invocation, and role-specialized subagents; when spawning native subagents, set `agent_type` to an installed role and never omit it for OMX work. Use outcome-first, concise progress updates: state the target result, constraints, validation evidence, and stop condition before adding process detail. Native subagents live in .codex/agents and may handle independent parallel subtasks within one Codex session or team pane. Skills load from .codex/skills, not native-agent TOMLs. Treat installed prompts as narrower execution surfaces under AGENTS.md authority."
+# oh-my-codex seeded behavioral defaults (uninstall removes unchanged defaults)
+model_context_window = 250000
+model_auto_compact_token_limit = 200000
+# End oh-my-codex seeded behavioral defaults
+
+# ~/.codex/config.toml
+# 默认走本地路由(127.0.0.1:4000):按模型前缀分流 —— deepseek-* → DeepSeek 官方,
+# gpt-* → apirouter(co.yes.vg,实测 /responses 可用)。ChatGPT 登录 token 区域受限
+# 已不可用;codex >=0.144 的 /model 选择器只列 OpenAI 内置目录,自定义 provider
+# 需用 codex -m <model> 或改这里切换。
+model_provider = "local-router"
+model = "gpt-5.6-luna"
+
+# 推理强度和建议配置
+disable_response_storage = true
+service_tier = "fast"
+
+# --- 1. Google Gemini 3.1 Pro ---
+[model_providers.gemini]
+name = "Google Gemini"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+env_key = "GEMINI_API_KEY"
+wire_api = "responses"
+
+# --- 2. OpenAI GPT-5.4 ---
+[model_providers.openai-custom]
+name = "OpenAI GPT"
+base_url = "https://api.openai.com/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+
+# --- 3. 聚合代理节点 ---
+# requires_openai_auth 已移除:ChatGPT 登录 token 过期且区域受限(403),
+# 保留该选项会让 codex 每轮请求前卡在登录刷新重试循环上。
+[model_providers.apirouter]
+name = "apirouter"
+base_url = "https://co.yes.vg/v1"
+wire_api = "responses"
+env_key = "APIROUTER_API_KEY"
+
+# --- DeepSeek official API ---
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com"
+env_key = "DEEPSEEK_API_KEY"
+wire_api = "responses"
+
+# --- Local router (mirrors ~/.claude/deepseek-settings.json; also routes gpt-*) ---
+[model_providers.local-router]
+name = "本地路由 (DS + GPT)"
+base_url = "http://127.0.0.1:4000/v1"
+env_key = "DEEPSEEK_PROXY_API_KEY"
+wire_api = "responses"
+models = [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash",
+    "deepseek-reasoner",
+    "gpt-5.5",
+    "gpt-5.4",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+]
+
+[features]
+multi_agent = true
+child_agents_md = true
+
+goals = true
+[agents]
+max_threads = 6
+max_depth = 2
+
+[projects."__HOME__/PycharmProjects"]
+trust_level = "trusted"
+
+[projects."__HOME__"]
+trust_level = "trusted"
+
+[projects."/private/tmp"]
+trust_level = "trusted"
+
+# 迁移注记:
+# - [marketplaces] 表已剔除:两个本地 marketplace 源路径(.tmp/.cache)不会随包迁移,
+#   codex/omx 首次运行时会重建官方 bundled marketplace。
+# - MCP/hooks 外挂已按用户要求全部移除(2026-08-22):本模板不含 [mcp_servers] 与
+#   features.hooks;install.sh 在 omx setup 之后会删掉其重建的 hooks.json,
+#   新机没有 hooks 信任询问,也没有每轮工具调用的 node 钩子开销(omx setup 带 --mcp none)。
+
+[plugins."browser-use@openai-bundled"]
+enabled = true
+
+# openai-primary-runtime 插件已禁用:其 codex_apps MCP 需要与 chatgpt.com
+# 握手,区域网络不可达导致启动重试/超时,拖慢每轮。
+[plugins."documents@openai-primary-runtime"]
+enabled = false
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = false
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = false
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = false
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = false
+
+[shell_environment_policy.set]
+USE_OMX_EXPLORE_CMD = "1"
+
+# ============================================================
+# oh-my-codex (OMX) Configuration
+# Managed by omx setup - manual edits preserved on next setup
+# ============================================================
+
+# OMX TUI StatusLine (Codex CLI v0.101.0+)
+[tui]
+# omx:managed-status-line
+status_line = ["model-with-reasoning", "git-branch", "context-remaining", "total-input-tokens", "total-output-tokens", "five-hour-limit", "weekly-limit"]
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+"gpt-5.6-sol" = 4
+"deepseek-v4-pro" = 4
+
+# ============================================================
+# End oh-my-codex

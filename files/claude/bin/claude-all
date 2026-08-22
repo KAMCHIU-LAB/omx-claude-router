@@ -1,0 +1,11 @@
+#!/bin/sh
+# Claude Code via local Anthropic router with both DeepSeek and Qwen models available.
+export ANTHROPIC_BASE_URL="http://127.0.0.1:4000"
+export ANTHROPIC_API_KEY="sk-proxy-local"
+unset ANTHROPIC_AUTH_TOKEN
+export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen3.8-max"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-v4-pro"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen3.6-flash"
+export CLAUDE_CODE_OAUTH_DISABLED="1"
+export CLAUDE_CODE_API_KEY_HELPER_TTL_MS="300000"
+exec "$HOME/.npm-global/bin/claude" --settings "$HOME/.claude/all-settings.json" "$@"

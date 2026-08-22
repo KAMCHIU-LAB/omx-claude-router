@@ -1,0 +1,36 @@
+{
+  "created": "2026-08-22",
+  "source_home": "__HOME__",
+  "repo_edition": "2026-08-22 GitHub public edition — personal files/optional/ excluded, launchd label genericized",
+  "source_versions": {
+    "oh-my-codex": "0.19.1",
+    "codex": "0.147.0",
+    "claude-code": "2.1.239",
+    "node": "24.15.0"
+  },
+  "included": [
+    "Codex provider/features/projects/UI config (full, portable)",
+    "Codex agents (24, .bak stripped) /prompts/custom skills/rules (MCP/hooks removed per request)",
+    "Claude settings/custom skills/wrappers (portable)",
+    "Local router and LaunchAgent template",
+    "launchd label com.omx-claude-router (no personal identifiers)",
+    "Installer/verifier/Chinese prompt"
+  ],
+  "excluded": [
+    "~/.codex/auth.json",
+    "~/.claude.json",
+    "API keys",
+    "history/session/SQLite/logs/caches/backups",
+    "agent .bak files, marketplace local sources, hooks trust hashes, hooks.json lifecycle hooks, [mcp_servers], personal Claude auto-memory & interview handbooks (files/optional/)"
+  ],
+  "required_secrets": [
+    "DEEPSEEK_API_KEY",
+    "QWEN_API_KEY",
+    "APIROUTER_API_KEY"
+  ],
+  "optional_secrets": [
+    "GEMINI_API_KEY",
+    "OPENAI_API_KEY",
+    "DEEPSEEK_PROXY_API_KEY"
+  ]
+}

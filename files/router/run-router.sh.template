@@ -1,0 +1,6 @@
+#!/bin/zsh
+set -euo pipefail
+SECRETS="__HOME__/.config/omx-claude-router/secrets.env"
+[[ -r "$SECRETS" ]] || exit 1
+source "$SECRETS"
+exec "__NODE__" "__HOME__/.config/omx-claude-router/proxy.mjs"

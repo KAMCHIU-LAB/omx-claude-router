@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$HOME/.npm-global/bin/claude-qwen" --model qwen3.8-max-preview "$@"

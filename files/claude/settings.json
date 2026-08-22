@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:4000",
+    "ANTHROPIC_API_KEY": "sk-proxy-local",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_ENABLE_DYNAMIC_WORKFLOWS": "1",
+    "CLAUDE_CODE_OAUTH_DISABLED": "1",
+    "CLAUDE_CODE_API_KEY_HELPER_TTL_MS": "300000",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen3.8-max",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3.7-max",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.6-flash"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 ~/verify_imports.py)",
+      "Bash(git *)",
+      "Bash(pip *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(npm *)",
+      "Bash(curl *)",
+      "Bash(mkdir *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(echo *)",
+      "Bash(file *)",
+      "Bash(wc *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Edit",
+      "Write",
+      "NotebookEdit"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Bash(> /dev/*)"
+    ],
+    "defaultMode": "dontAsk"
+  },
+  "model": "haiku",
+  "availableModels": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash",
+    "deepseek-reasoner",
+    "qwen3.8-max",
+    "qwen3.8-max-preview",
+    "qwen3.7-max",
+    "qwen3.7-plus",
+    "qwen3.6-flash"
+  ],
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "teammateMode": "tmux"
+}

@@ -1,0 +1,8 @@
+.DS_Store
+secrets.env
+.env
+.env.*
+*.bak
+*.tar.gz
+*.log
+.omx-claude-migration-backups/

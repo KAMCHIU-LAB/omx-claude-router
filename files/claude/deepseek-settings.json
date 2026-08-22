@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:4000",
+    "ANTHROPIC_API_KEY": "sk-proxy-local",
+    "CLAUDE_CODE_OAUTH_DISABLED": "1",
+    "CLAUDE_CODE_API_KEY_HELPER_TTL_MS": "300000",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-v4-pro",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4-pro",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4-flash",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_ENABLE_DYNAMIC_WORKFLOWS": "1",
+    "CLAUDE_CODE_EFFORT_LEVEL": "max"
+  },
+  "model": "deepseek-v4-pro",
+  "availableModels": [
+    "deepseek-v4-pro",
+    "deepseek-v4-flash",
+    "deepseek-reasoner",
+    "qwen3.8-max",
+    "qwen3.8-max-preview",
+    "qwen3.7-max",
+    "qwen3.7-plus",
+    "qwen3.6-flash"
+  ],
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "teammateMode": "tmux"
+}
