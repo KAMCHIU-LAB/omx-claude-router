@@ -1,5 +1,7 @@
 # OMX + Claude Code 本地多模型路由
 
+[English](README.en.md) · **简体中文**
+
 > **omx-claude-router** — A zero-config local LLM router at `127.0.0.1:4000` for macOS: route DeepSeek / Qwen / GPT through one entry, shared by oh-my-codex and Claude Code, managed by launchd, installed and migrated with one command.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -38,10 +40,14 @@ flowchart LR
     R -->|gpt-*| G
 ```
 
+## 环境要求
+
+macOS、zsh、Node.js 20 或更高版本。默认安装流程需要 npm 和对应上游服务的密钥。
+
 ## 🚀 快速开始
 
 ```bash
-git clone <本仓库> ~/omx-claude-router   # 或下载 zip 解压
+git clone https://github.com/KAMCHIU-LAB/omx-claude-router.git ~/omx-claude-router   # 或下载 zip 解压
 cd ~/omx-claude-router
 ./install.sh            # 设置 npm(npmmirror + prefix)→ 锁版本装 codex/claude-code/oh-my-codex → 恢复配置 → 隐藏录入密钥 → 注册 LaunchAgent
 source ~/.zshrc
