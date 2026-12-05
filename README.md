@@ -2,8 +2,6 @@
 
 [English](README.en.md) · **简体中文**
 
-> **omx-claude-router** — A zero-config local LLM router at `127.0.0.1:4000` for macOS: route DeepSeek / Qwen / GPT through one entry, shared by oh-my-codex and Claude Code, managed by launchd, installed and migrated with one command.
-
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-green.svg)](#环境要求)
 [![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](#环境要求)
@@ -25,20 +23,22 @@
 
 ```mermaid
 flowchart LR
-    subgraph 客户端
-        OMX[oh-my-codex<br/>codex CLI]
-        CC[Claude Code<br/>claude-deepseek / claude-qwen]
-    end
-    R[127.0.0.1:4000<br/>proxy.mjs<br/>launchd KeepAlive]
-    D[DeepSeek 官方 API]
-    Q[阿里云百炼<br/>qwen*]
-    G[聚合代理<br/>gpt-*]
-    OMX -->|/v1/responses| R
-    CC -->|/v1/messages| R
-    R -->|deepseek-*| D
-    R -->|qwen*| Q
-    R -->|gpt-*| G
+    Install["install.sh"] --> Config["客户端配置与本机密钥"]
+    Install --> Launch["launchd → run-router.sh"]
+    Config --> Clients["OMX / Codex 与 Claude Code"]
+    Launch --> Router["proxy.mjs<br/>127.0.0.1:4000"]
+    Clients -->|"/v1/responses 或 /v1/messages"| Router
+    Router -->|"按模型前缀与协议选择上游"| Providers["DeepSeek / 百炼 / GPT 代理"]
+    Providers -->|"返回推理响应"| Router
+    Router -->|"转发状态与响应流"| Clients
+    Verify["verify.sh"] -->|"/health 和 /v1/models"| Router
 ```
+
+| 阶段 | 入口与调用关系 | 输出或运行条件 |
+|---|---|---|
+| 安装 | [install.sh](install.sh) 备份已有配置、安装锁定版本的客户端与 OMX、渲染配置。默认注册 [LaunchAgent](files/launchd/com.omx-claude-router.plist.template)，调用 [run-router.sh](files/router/run-router.sh.template) 载入本机密钥并启动 Node 路由进程。 | 客户端配置、本机密钥文件、LaunchAgent 和路由日志 |
+| 请求 | Codex 与 Claude Code 把请求发到回环地址。[proxy.mjs](files/router/proxy.mjs) 按模型名前缀选上游，再按请求路径选端点和鉴权头，并把上游响应转回客户端。 | 本机路由依赖 macOS、launchd 与 Node.js。实际推理还需要目标服务密钥、外网连接及上游协议支持。 |
+| 验证 | [verify.sh](verify.sh) 检查命令可用性、路由语法、LaunchAgent、健康端点和模型列表。 | 检查结果输出到终端。上游鉴权与推理需要通过客户端调用验证。 |
 
 ## 环境要求
 
@@ -54,7 +54,7 @@ source ~/.zshrc
 ./verify.sh             # 全链路体检:版本/路由语法/健康检查/模型列表/LaunchAgent/路径可移植性
 ```
 
-选项:`./install.sh --skip-npm`(已装好三个包)、`--skip-router`(不建路由)、`--no-local-permissions`(不装 Claude Code 权限白名单)。
+安装选项包括 `--skip-npm`（沿用已安装的三个 CLI 包）、`--skip-setup`（跳过 `omx setup`）、`--skip-router`（跳过路由安装）和 `--no-local-permissions`（跳过 Claude Code 本地权限白名单）。
 
 安装完成后即可:
 

@@ -10,13 +10,34 @@ Run OMX/Codex and Claude Code against one loopback endpoint on macOS. The router
 | `qwen*` | Alibaba Cloud Bailian Token Plan | Claude Code |
 | `gpt-*` | Configured API aggregator | Codex |
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Install["install.sh"] --> Config["Client configuration and local keys"]
+    Install --> Launch["launchd → run-router.sh"]
+    Config --> Clients["OMX / Codex and Claude Code"]
+    Launch --> Router["proxy.mjs<br/>127.0.0.1:4000"]
+    Clients -->|"/v1/responses or /v1/messages"| Router
+    Router -->|"Select upstream by model prefix and protocol"| Providers["DeepSeek / Bailian / GPT gateway"]
+    Providers -->|"Return inference response"| Router
+    Router -->|"Relay status and response stream"| Clients
+    Verify["verify.sh"] -->|"/health and /v1/models"| Router
+```
+
+| Stage | Entry point and calls | Output or dependency |
+|---|---|---|
+| Install | [install.sh](install.sh) backs up existing settings, installs pinned clients and OMX, and renders local settings. By default, it registers a [LaunchAgent](files/launchd/com.omx-claude-router.plist.template), which invokes [run-router.sh](files/router/run-router.sh.template) to load local keys and start the Node process. | Client configuration, local key file, LaunchAgent, and router log |
+| Route requests | Codex and Claude Code send requests to the loopback address. [proxy.mjs](files/router/proxy.mjs) selects the provider from the model prefix, sets the endpoint and authentication header from the request path, and relays the upstream response to the client. | The router depends on macOS, launchd, and Node.js. Inference also requires a provider key, internet access, and upstream protocol support. |
+| Verify | [verify.sh](verify.sh) checks command availability, router syntax, the LaunchAgent, the local health endpoint, and the model list. | Results appear in the terminal. Verify upstream credentials and inference with a client request. |
+
 ## Install on a Mac
 
 Use macOS, zsh and Node.js 20 or newer. Review the [installer](install.sh) before applying it to an existing setup. It backs up client configurations, configures npm, installs the pinned CLI packages, writes portable client settings, and registers the router with launchd. The installed configuration omits OMX lifecycle hooks and MCP servers. The installer also adds shell aliases. The package pins and included files are listed in the [manifest](manifest.json).
 
 ```sh
-git clone https://github.com/KAMCHIU-LAB/omx-claude-router.git
-cd omx-claude-router
+git clone https://github.com/KAMCHIU-LAB/omx-claude-router.git ~/omx-claude-router
+cd ~/omx-claude-router
 ./install.sh
 source ~/.zshrc
 ./verify.sh
