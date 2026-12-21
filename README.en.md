@@ -1,6 +1,6 @@
 # Local multi-model router for OMX and Claude Code
 
-**English** · [简体中文](README.md)
+**English** · [简体中文](README.md) · [Engineering evolution](docs/EVOLUTION.md)
 
 Run OMX/Codex and Claude Code against one loopback endpoint on macOS. The router accepts Responses and Messages requests, selects an upstream provider by model prefix, and runs as a per-user launchd service. This repository packages the router, client configuration, installer and verifier.
 

@@ -1,6 +1,6 @@
 # OMX + Claude Code 本地多模型路由
 
-[English](README.en.md) · **简体中文**
+[English](README.en.md) · **简体中文** · [工程演进记录](docs/演进记录.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-green.svg)](#环境要求)
